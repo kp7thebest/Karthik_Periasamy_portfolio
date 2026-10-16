@@ -1,0 +1,10 @@
+src/
+assets/
+tools/
+docs/
+node_modules/
+CLAUDE.md
+build.py
+package.json
+package-lock.json
+.gitignore

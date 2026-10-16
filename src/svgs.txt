@@ -1,0 +1,89 @@
+<svg viewBox="0 0 400 210" role="img" aria-label="Five-stage pipeline with forwarding paths returning to execute">
+                <g class="stg">
+                  <rect x="4" y="70" width="70" height="38"></rect><text class="n" x="20" y="95">IF</text>
+                  <rect x="86" y="70" width="70" height="38"></rect><text class="n" x="100" y="95">ID</text>
+                  <rect x="168" y="70" width="70" height="38"></rect><text class="n" x="184" y="95">EX</text>
+                  <rect x="250" y="70" width="70" height="38"></rect><text class="n" x="258" y="95">MEM</text>
+                  <rect x="332" y="70" width="64" height="38"></rect><text class="n" x="346" y="95">WB</text>
+                </g>
+                <g class="flow">
+                  <path d="M74 89 L84 89"></path><path d="M78 85 L84 89 L78 93"></path>
+                  <path d="M156 89 L166 89"></path><path d="M160 85 L166 89 L160 93"></path>
+                  <path d="M238 89 L248 89"></path><path d="M242 85 L248 89 L242 93"></path>
+                  <path d="M320 89 L330 89"></path><path d="M324 85 L330 89 L324 93"></path>
+                </g>
+                <path class="fwd" d="M285 108 L285 132 L210 132 L210 108"></path>
+                <text class="fwd-lbl" x="202" y="150">forward MEM → EX</text>
+                <path class="fwd" d="M364 108 L364 176 L180 176 L180 108"></path>
+                <text class="fwd-lbl" x="229" y="194">forward WB → EX</text>
+                <path class="fwd" d="M121 70 C121 40, 39 40, 39 70" stroke="var(--blue)"></path>
+                <text class="fwd-lbl" x="43" y="24" fill="var(--blue)">stall / flush</text>
+              </svg>
+=====
+<svg viewBox="0 0 400 150" role="img" aria-label="BB84 over optical fibre: polarised photons sent between two bases">
+                <rect x="4" y="52" width="62" height="42" fill="var(--graphite-3)" stroke="var(--line-2)"></rect>
+                <text class="ph" x="14" y="78">source</text>
+                <rect x="334" y="52" width="62" height="42" fill="var(--graphite-3)" stroke="var(--line-2)"></rect>
+                <text class="ph" x="344" y="78">detector</text>
+                <path class="fibre" d="M66 73 L334 73"></path>
+                <path class="fibre" d="M66 67 L334 67" opacity=".4"></path>
+                <path class="fibre" d="M66 79 L334 79" opacity=".4"></path>
+                <g class="pol">
+                  <path d="M110 32 L110 52"></path>
+                  <path d="M170 42 L190 42"></path>
+                  <path class="d" d="M232 32 L248 50"></path>
+                  <path class="d" d="M292 50 L308 32"></path>
+                </g>
+                <g class="ph">
+                  <text x="102" y="26">0°</text><text x="172" y="34">90°</text>
+                  <text x="230" y="26">45°</text><text x="288" y="26">135°</text>
+                  <text x="96" y="122">rectilinear basis</text>
+                  <text x="244" y="122">diagonal basis</text>
+                </g>
+              </svg>
+=====
+<svg viewBox="0 0 400 150" role="img" aria-label="A particle swarm converging on a revenue optimum drawn as contours">
+                <g class="contour">
+                  <ellipse cx="250" cy="72" rx="128" ry="58"></ellipse>
+                  <ellipse cx="250" cy="72" rx="94" ry="43"></ellipse>
+                  <ellipse cx="250" cy="72" rx="60" ry="28"></ellipse>
+                  <ellipse cx="250" cy="72" rx="27" ry="13"></ellipse>
+                </g>
+                <path class="trail" d="M40 24 C110 40, 170 92, 238 70"></path>
+                <path class="trail" d="M60 132 C130 126, 176 46, 244 68"></path>
+                <path class="trail" d="M372 128 C330 108, 300 60, 258 74"></path>
+                <path class="trail" d="M366 20 C320 36, 300 88, 262 70"></path>
+                <g class="swarm">
+                  <circle cx="238" cy="70" r="3.2"></circle><circle cx="244" cy="68" r="3.2"></circle>
+                  <circle cx="258" cy="74" r="3.2"></circle><circle cx="262" cy="70" r="3.2"></circle>
+                  <circle cx="250" cy="72" r="4.6" fill="var(--ember-soft)"></circle>
+                </g>
+                <text class="ph" x="270" y="60">best revenue</text>
+                <text class="ph" x="12" y="146">tariff × dispatch schedule</text>
+              </svg>
+=====
+<svg viewBox="0 0 400 150" role="img" aria-label="A histogram of wind speed with three fitted distributions">
+                <g class="bar">
+                  <rect x="18" y="112" width="30" height="8"></rect>
+                  <rect x="51" y="96" width="30" height="24"></rect>
+                  <rect x="84" y="72" width="30" height="48"></rect>
+                  <rect x="117" y="48" width="30" height="72"></rect>
+                  <rect x="150" y="32" width="30" height="88"></rect>
+                  <rect x="183" y="38" width="30" height="82"></rect>
+                  <rect x="216" y="54" width="30" height="66"></rect>
+                  <rect x="249" y="74" width="30" height="46"></rect>
+                  <rect x="282" y="90" width="30" height="30"></rect>
+                  <rect x="315" y="103" width="30" height="17"></rect>
+                  <rect x="348" y="111" width="30" height="9"></rect>
+                </g>
+                <path class="fit" d="M20 117 C60 113, 84 80, 112 58 S 152 26, 182 32 S 242 62, 282 90 S 344 113, 380 117"></path>
+                <path class="fit alt" d="M20 114 C64 108, 90 86, 118 64 S 158 34, 188 40 S 246 70, 288 94 S 346 114, 380 118"></path>
+                <path class="fit alt2" d="M20 119 C56 116, 80 74, 106 52 S 148 22, 176 28 S 238 58, 278 88 S 342 112, 380 116"></path>
+                <line x1="18" y1="120" x2="380" y2="120" stroke="var(--line-2)" stroke-width="1"></line>
+                <g class="ph">
+                  <text x="18" y="140">measured wind speed</text>
+                  <text x="250" y="140" fill="var(--ember)">MLE</text>
+                  <text x="290" y="140" fill="var(--blue)">MOM</text>
+                  <text x="335" y="140" fill="var(--steel-light)">L-moments</text>
+                </g>
+              </svg>

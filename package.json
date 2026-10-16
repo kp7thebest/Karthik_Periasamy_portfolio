@@ -1,0 +1,12 @@
+{
+  "name": "karthik-periasamy-portfolio",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "site:build": "python3 build.py",
+    "site:check": "node tools/check.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.48.0"
+  }
+}
