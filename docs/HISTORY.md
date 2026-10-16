@@ -21,6 +21,13 @@ Carried over from the original Claude chat where the site was built (Sept–Oct 
    dissolving exit.
 7. Fixes in the last round: wafer still by default; FL climbs to 400; stat numbers sized to fit;
    first-visit intro hold so fast scrolling can't skip the flight; `overflow-x:clip` blank-screen fix.
+8. **Oct 2026: pastel sky.** The graphite theme read as drab. After rejecting darker/bolder palettes
+   (navy, international orange, PCB green, roundel blue), Karthik picked a tropical pastel sky with the jet
+   flying in it, and asked for the theme to follow the time of day in Bengaluru, with golden hour "more
+   golden". Added: clouds, contrail section dividers, a rail altimeter that descends to touchdown at Contact,
+   boarding-pass project cards, luggage-tag skill chips (all groups at once, tabs removed), postcard photos,
+   accent words in headings. He declined the pointer "sun glare" idea. Also fixed the RV32I figures that
+   overlapped at 1024px.
 
 ## Things Karthik cares about
 - It must work well on **both desktop and phone**; he checks on a Mac (Safari and Chrome) and a phone.
@@ -28,6 +35,7 @@ Carried over from the original Claude chat where the site was built (Sept–Oct 
 - He wants the intro to be *seen* — don't let it be skippable by a fast scroll.
 - He wants restraint: fancy but not overdone.
 - Keep the jet; the coil and turbine are gone on purpose.
+- No purple. The sky palettes avoid it on purpose (the old blue/purple afterburner is now warm).
 
 ## Earlier bugs worth remembering
 - Rotating square wafer canvas caused mobile horizontal overflow → `.wafer{overflow:hidden;contain:paint}`.

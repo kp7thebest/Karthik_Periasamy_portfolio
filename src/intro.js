@@ -23,11 +23,12 @@ renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.75));
 renderer.setClearColor(0x000000,0);
 
 var scene=new THREE.Scene();
-scene.fog=new THREE.Fog(0x0C0E11,10,34);
+scene.fog=new THREE.Fog(0xCDEEF4,10,34);
 var camera=new THREE.PerspectiveCamera(36,1,0.05,120);
 
-/* light: warm key, icy fill, a rim from ahead for the final pass */
-scene.add(new THREE.HemisphereLight(0xD2E8F7,0x1A1C20,0.55));
+/* light: sky above, horizon below, the sun as key, sky-coloured fill, a rim from ahead for the final pass.
+   Colours come from the current sky (see applySky). */
+var hemi=new THREE.HemisphereLight(0xD2E8F7,0x1A1C20,0.55); scene.add(hemi);
 scene.add(new THREE.AmbientLight(0xFFFFFF,0.25));
 var key=new THREE.DirectionalLight(0xF3B88E,1.05); key.position.set(5,4,3); scene.add(key);
 var fill=new THREE.DirectionalLight(0x9CCBEA,0.95); fill.position.set(-5,1.5,4); scene.add(fill);
@@ -41,8 +42,7 @@ for(var i=0;i<N;i++){
   meta.push({x:px,y:py,z:pz,l:.4+Math.random()*1.2});
 }
 var lgeo=new THREE.BufferGeometry(); lgeo.setAttribute("position",new THREE.BufferAttribute(seg,3));
-var lmat=new THREE.LineBasicMaterial({color:0x9CCBEA,transparent:true,opacity:.12,
-  blending:THREE.AdditiveBlending,depthWrite:false,fog:true});
+var lmat=new THREE.LineBasicMaterial({color:0xFFFFFF,transparent:true,opacity:.12,depthWrite:false,fog:true});
 var streaks=new THREE.LineSegments(lgeo,lmat); scene.add(streaks);
 function stepStreaks(speed){
   for(var i=0;i<N;i++){
@@ -62,15 +62,23 @@ var PLUME_LEN=3.4;
 function canvasTex(w,h,draw){ var c=document.createElement("canvas"); c.width=w; c.height=h; draw(c.getContext("2d")); return new THREE.CanvasTexture(c); }
 var GLOW=canvasTex(256,256,function(x){
   var g=x.createRadialGradient(128,128,0,128,128,128);
-  g.addColorStop(0,"rgba(255,255,255,1)"); g.addColorStop(.15,"rgba(206,231,255,.96)");
-  g.addColorStop(.38,"rgba(108,163,255,.78)"); g.addColorStop(.66,"rgba(126,96,236,.30)");
-  g.addColorStop(1,"rgba(104,72,214,0)"); x.fillStyle=g; x.fillRect(0,0,256,256);
+  g.addColorStop(0,"rgba(255,255,240,1)"); g.addColorStop(.16,"rgba(255,236,170,.96)");
+  g.addColorStop(.40,"rgba(255,160,70,.72)"); g.addColorStop(.68,"rgba(240,96,60,.26)");
+  g.addColorStop(1,"rgba(230,80,50,0)"); x.fillStyle=g; x.fillRect(0,0,256,256);
 });
 var PLUME=canvasTex(16,256,function(x){
   var g=x.createLinearGradient(0,256,0,0);
-  g.addColorStop(0,"rgba(255,255,255,.95)"); g.addColorStop(.09,"rgba(198,226,255,.88)");
-  g.addColorStop(.30,"rgba(96,152,255,.55)"); g.addColorStop(.58,"rgba(139,96,238,.24)");
-  g.addColorStop(1,"rgba(120,70,200,0)"); x.fillStyle=g; x.fillRect(0,0,16,256);
+  g.addColorStop(0,"rgba(255,250,225,.95)"); g.addColorStop(.09,"rgba(255,222,140,.88)");
+  g.addColorStop(.30,"rgba(255,150,60,.55)"); g.addColorStop(.58,"rgba(240,96,60,.22)");
+  g.addColorStop(1,"rgba(230,80,50,0)"); x.fillStyle=g; x.fillRect(0,0,16,256);
+});
+/* contrail: starts a little behind the nozzle, widens and fades out */
+var TRAIL_LEN=16;
+var TRAIL=canvasTex(16,256,function(x){
+  var g=x.createLinearGradient(0,256,0,0);
+  g.addColorStop(0,"rgba(255,255,255,0)"); g.addColorStop(.06,"rgba(255,255,255,.85)");
+  g.addColorStop(.45,"rgba(255,255,255,.45)"); g.addColorStop(1,"rgba(255,255,255,0)");
+  x.fillStyle=g; x.fillRect(0,0,16,256);
 });
 function makeBurner(){
   var g=new THREE.Group();
@@ -80,15 +88,18 @@ function makeBurner(){
   plume.rotation.x=Math.PI/2; g.add(plume);
   var dias=[];
   for(var k=0;k<4;k++){
-    var dm=new THREE.Mesh(new THREE.SphereGeometry(.085,14,10),new THREE.MeshBasicMaterial({color:0xD6E7FF,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false}));
+    var dm=new THREE.Mesh(new THREE.SphereGeometry(.085,14,10),new THREE.MeshBasicMaterial({color:0xFFE9C4,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false}));
     dm.scale.set(1,1,2.1); g.add(dm); dias.push(dm);
   }
-  var light=new THREE.PointLight(0x74A6FF,.4,7); light.position.z=.26; g.add(light);
-  g.userData={disc:disc,plume:plume,dias:dias,light:light};
+  var light=new THREE.PointLight(0xFFA040,.4,7); light.position.z=.26; g.add(light);
+  var trail=new THREE.Mesh(new THREE.CylinderGeometry(.55,.07,TRAIL_LEN,18,1,true),new THREE.MeshBasicMaterial({map:TRAIL,transparent:true,opacity:0,depthWrite:false,side:THREE.DoubleSide}));
+  trail.rotation.x=Math.PI/2; trail.position.z=.5+TRAIL_LEN/2; g.add(trail);
+  g.userData={disc:disc,plume:plume,dias:dias,light:light,trail:trail};
+  glowMats.push(disc.material,plume.material); dias.forEach(function(dm){ glowMats.push(dm.material); });
   return g;
 }
-var burners=[];
-function setBurn(b,t){
+var burners=[], glowMats=[], night=false;
+function setBurn(b,t,trailK){
   var flick=.93+.07*Math.sin(t*29)+.04*Math.sin(t*47.3), len=.34+b*1.25;
   burners.forEach(function(br){
     var u=br.userData;
@@ -98,7 +109,8 @@ function setBurn(b,t){
     u.disc.scale.setScalar(.72+b*.62);
     u.disc.material.opacity=(.42+b*.58)*flick;
     u.light.intensity=(.3+b*2.6)*flick/2;
-    u.light.color.setHSL(.615-b*.03,.92,.44+b*.24);
+    u.light.color.setHSL(.085-b*.03,.95,.46+b*.2);
+    u.trail.material.opacity=trailK*(night?.35:.75);
     var vis=Math.max(0,b-.42)*1.7;
     u.dias.forEach(function(dm,k){
       dm.position.z=.22+k*.46*(.6+b);
@@ -131,11 +143,29 @@ function loadModel(){
     [-0.166,0.166].forEach(function(x){
       var b=makeBurner(); b.position.set(x,-.272,3.94); b.scale.setScalar(.62); body.add(b); burners.push(b);
     });
+    applySky();
     BOOT.mark("model");
     window.RAFALE_B64=null;
     if(reduced) frame();
   },function(err){ console.warn("Rafale failed to parse.",err); BOOT.mark("model"); });
 }
+
+/* ---- sky: fog, light and glow follow the page's sky tokens ---- */
+function cssColor(n,fb){ var v=getComputedStyle(document.documentElement).getPropertyValue(n).trim(); return new THREE.Color(/^#[0-9a-f]{6}$/i.test(v)?v:fb); }
+function applySky(){
+  night=document.documentElement.getAttribute("data-sky")==="night";
+  scene.fog.color.copy(cssColor("--sky2","#CDEEF4"));
+  hemi.color.copy(cssColor("--sky1","#9ED8F0")); hemi.groundColor.copy(cssColor("--sky3","#F3FBF7"));
+  hemi.intensity=night?.45:.8;
+  key.color.copy(cssColor("--sunlight","#FFF6E0")); key.intensity=night?.6:1.15;
+  fill.color.copy(cssColor("--sky1","#9ED8F0")); fill.intensity=night?.7:.55;
+  lmat.color.copy(cssColor("--streak","#FFFFFF"));
+  /* additive glow disappears against a pale sky, so it only glows at night */
+  var bl=night?THREE.AdditiveBlending:THREE.NormalBlending;
+  glowMats.forEach(function(m){ m.blending=bl; m.needsUpdate=true; });
+}
+applySky();
+window.addEventListener("sky:change",applySky);
 
 /* ---- camera path: each key is a scroll position and a viewpoint ---- */
 var KEYS=[
@@ -201,7 +231,9 @@ function frame(){
   /* power: lights up for the nozzle shot, eases off for the profile, full for the pass */
   var bp=.16+.84*smooth(.14,.28,p)*(1-.86*smooth(.40,.54,p))+.9*smooth(.78,.88,p);
   burn+=(Math.min(1,bp+vel*.5)-burn)*.08;
-  setBurn(reduced?Math.min(1,bp):burn,clock);
+  /* contrails once the camera is clear of the tail; strongest in the climb-out */
+  var tk=smooth(.46,.62,p)*(.55+.45*smooth(.8,.95,p));
+  setBurn(reduced?Math.min(1,bp):burn,clock,tk);
 
   /* the pass: from 84% it accelerates away and climbs */
   var f=smooth(.84,1,p), fe=f*f;

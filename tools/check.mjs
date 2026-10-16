@@ -50,10 +50,37 @@ async function run(mode) {
     await page.screenshot({ path: `${OUT}/${mode}-s-${id}.png` });
   }
   const overflow = await page.evaluate(() => ({ scrollWidth: document.documentElement.scrollWidth, innerWidth }));
-  console.log(JSON.stringify({ mode, rush: rows.filter((_, i) => i % 3 === 0), overflow, errors }, null, 1));
+  // 3. Project figures must fit their cells (they overlapped at 1024px once).
+  if (mode === 'desktop') await page.setViewportSize({ width: 1024, height: 768 });
+  const metricsOverflow = await page.evaluate(() =>
+    [...document.querySelectorAll('.metrics b')].filter(b => b.scrollWidth > b.parentElement.clientWidth - 20).map(b => b.textContent));
+  console.log(JSON.stringify({ mode, rush: rows.filter((_, i) => i % 3 === 0), overflow, metricsOverflow, errors }, null, 1));
   await browser.close();
 }
 
-const modes = process.argv[2] ? [process.argv[2]] : ['desktop', 'mobile'];
-for (const m of modes) await run(m);
+// 4. Every sky (the theme follows IST; ?sky= forces one): intro at start, mid-flight, and About.
+async function skies() {
+  const browser = await chromium.launch();
+  const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+  for (const sky of ['morning', 'midday', 'golden', 'night']) {
+    await page.goto(PAGE + '?sky=' + sky);
+    await page.waitForTimeout(3500);
+    await page.screenshot({ path: `${OUT}/sky-${sky}-0intro.png` });
+    // two stops in the flight: behind the nozzles, then the side profile with the contrails
+    for (const [shot, px] of [['1nozzles', 900], ['2profile', 800]]) {
+      for (let k = 0; k < 2; k++) { await page.mouse.move(700, 450); await page.mouse.wheel(0, px / 2); await page.waitForTimeout(250); }
+      await page.waitForTimeout(2200);
+      await page.screenshot({ path: `${OUT}/sky-${sky}-${shot}.png` });
+    }
+    for (const id of ['about', 'projects', 'skills']) {
+      await page.evaluate(id => { document.querySelector('.rail a[href="#' + id + '"]').click(); }, id);
+      await page.waitForTimeout(1600);
+      await page.screenshot({ path: `${OUT}/sky-${sky}-s-${id}.png` });
+    }
+  }
+  await browser.close();
+}
+
+const modes = process.argv[2] ? [process.argv[2]] : ['desktop', 'mobile', 'skies'];
+for (const m of modes) await (m === 'skies' ? skies() : run(m));
 console.log('Screenshots in', OUT);

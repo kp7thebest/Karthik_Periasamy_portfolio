@@ -18,8 +18,11 @@ Background and design history: `docs/HISTORY.md` (read it before proposing big r
 - `src/page.html` — markup: loader, rail (sidebar), mobile pill + drawer, intro `#top` (sticky
   `#stage`, canvas `#jet`, HUD, 4 `.phase` text blocks with `data-in`/`data-out`), then `main.site`
   sections `#about #interests #experience #projects #skills #education #contact`, footer with CC BY credit.
-- `src/style.css` — tokens on `:root` (bg #0C0E11, ink #ECEFF3, ember #E58A50, ice #9CCBEA;
-  fonts Anybody (display, variable wdth+wght), Archivo (text), IBM Plex Mono). Rail 248px ≥1024px.
+- `src/style.css` — four sky themes as token sets: `:root` (midday, the no-JS default) and
+  `[data-sky="morning"|"golden"|"night"]`. Token names are kept from the old dark theme: `--ember` is the
+  text-safe accent, `--hi` its bright form for large type, `--ice` the data colour, `--sky1..3` the gradient.
+  No literal colours outside the token blocks (tints use `color-mix`). Fonts Anybody (display, variable
+  wdth+wght), Archivo (text), IBM Plex Mono. Rail 248px ≥1024px.
 - `src/app.js` — loader (honest milestones via `window.BOOT.mark`), glyph-field loader canvas,
   intro copy/HUD, the intro **hold**, rail/active section, reveals, count-ups, tabs, experience
   timeline, photo strip drag, wafer die-map drawing, IST clock.
@@ -28,9 +31,20 @@ Background and design history: `docs/HISTORY.md` (read it before proposing big r
 - `src/text.js` — pretext-style features: About copy reflowed line-by-line (canvas `measureText`)
   around a draggable wafer; Contact headline letters change weight/width under the pointer (desktop).
 - `assets/` — `rafale.glb`, `vendor/GLTFLoader.js` (three r128), `photos/1–5.jpg`.
-- `tools/check.mjs` — Playwright check (rush-scroll test, every section, overflow, console errors).
+- `tools/check.mjs` — Playwright check (rush-scroll test, every section, overflow, project-figure fit at
+  1024px, console errors, then every sky: intro, two flight stops, About/Projects/Skills).
 
 ## How the tricky parts work (don't break these)
+- **Sky follows IST**: a head script in `page.html` sets `<html data-sky>` before first paint from UTC+5:30
+  (night <05:30, morning <10:00, midday <16:30, golden <19:00, then night) and fires `sky:change`; the IST clock
+  re-checks every 30 s. `?sky=morning|midday|golden|night` forces one (previews, check.mjs). Canvases read
+  tokens: the loader glyphs, the wafer (redrawn on `sky:change`) and `intro.js` (fog, lights, streaks; the
+  afterburner glow is additive only at night, because additive vanishes on a pale sky). The three.js canvas
+  is transparent, so the sky itself is CSS on `#stage`.
+- **Sky details**: clouds are three CSS layers per `.clouds` (stage + fixed in `.site`), drifting with a CSS
+  animation and moved by `translate` from JS (scroll on the page, flight progress in the intro). Contrail
+  dividers are `.sec + .sec::before/::after`, started by `.flown`. The rail altimeter descends FL400 → touchdown
+  with page progress. Boarding-pass cards cut their notches with a mask at `var(--pad) + 44px` — keep `.bp` 44px tall.
 - **Loader**: progress only advances on real milestones: dom .12 → fonts .32 → three .52 →
   model .9 → first rendered frame 1.0. Min 1.3 s, 7 s failsafe, then a clip-path wipe and a
   `boot:done` event. `html.loading` blocks scrolling (plus wheel/touchmove `preventDefault`, because iOS
