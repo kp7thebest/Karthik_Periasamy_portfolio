@@ -92,6 +92,8 @@ python3 build.py && git add -A && git commit -m "…" && git push
   or an old version after a push, promote the newest Production deployment (Deployments → ⋯ → Promote to
   Production); the domain was once attached by hand and may not follow pushes automatically.
 - `.vercelignore` keeps `src/`, `assets/`, `tools/`, `docs/` and this file off the live site.
+- `vercel.json` rewrites `/about.html` to the page: Karthik shares that address (it was the old multipage
+  About page). Keep the rewrite; it must keep working.
 
 ## Content rules
 - Keep the actual content (experience, projects, education text) unless Karthik asks to change it.
