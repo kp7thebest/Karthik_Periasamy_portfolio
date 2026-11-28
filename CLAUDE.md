@@ -39,6 +39,9 @@ Background and design history: `docs/HISTORY.md` (read it before proposing big r
   `sameAs` LinkedIn/GitHub) all use https://karthikperiasamy.com/ with no www. Keep the name first in `<title>`,
   the `<h1>` and photo alts. All page text sits in the first ~80 KB of index.html (the base64 comes after), well
   inside Googlebot's fetch limit; keep big inlined blobs below the content.
+- **Analytics**: Vercel Web Analytics (Hobby, cookieless, no consent banner needed), enabled in the project's Analytics
+  tab; `page.html` loads `/_vercel/insights/script.js` only on https. Apollo/Factors/GA were considered and skipped
+  for now (cookies → consent banner; company-from-IP data is thin for a student portfolio).
 - `tools/check.mjs` — Playwright check (rush-scroll test, every section, overflow, project-figure fit at
   1024px, console errors, then every sky: intro, two flight stops, About/Projects/Skills).
 
