@@ -534,8 +534,8 @@ showRole(ORDER[0]);
         x.globalAlpha=1;
       }
     }
-    /* the orientation flat at the bottom, cut to the page colour */
-    x.fillStyle=tok("--bg"); x.fillRect(0,W-22,W,22);
+    /* the orientation flat at the bottom, cut away so the sky shows through */
+    x.clearRect(0,W-22,W,22);
     x.restore();
   }
   draw(); w.addEventListener("sky:change",draw);

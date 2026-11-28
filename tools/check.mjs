@@ -64,7 +64,8 @@ async function skies() {
   const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
   for (const sky of ['morning', 'midday', 'golden', 'night']) {
     await page.goto(PAGE + '?sky=' + sky);
-    await page.waitForTimeout(3500);
+    await page.waitForFunction(() => getComputedStyle(document.getElementById('loader')).display === 'none', null, { timeout: 15000 });
+    await page.waitForTimeout(1900); // the entrance dolly
     await page.screenshot({ path: `${OUT}/sky-${sky}-0intro.png` });
     // two stops in the flight: behind the nozzles, then the side profile with the contrails
     for (const [shot, px] of [['1nozzles', 900], ['2profile', 800]]) {

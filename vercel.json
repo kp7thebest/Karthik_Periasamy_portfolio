@@ -1,5 +1,20 @@
 {
   "rewrites": [
-    { "source": "/about.html", "destination": "/index.html" }
+    {
+      "source": "/about.html",
+      "destination": "/index.html"
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/work.html",
+      "destination": "/#experience",
+      "permanent": false
+    },
+    {
+      "source": "/projects.html",
+      "destination": "/#projects",
+      "permanent": false
+    }
   ]
 }

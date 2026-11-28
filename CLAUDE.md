@@ -31,6 +31,8 @@ Background and design history: `docs/HISTORY.md` (read it before proposing big r
 - `src/text.js` — pretext-style features: About copy reflowed line-by-line (canvas `measureText`)
   around a draggable wafer; Contact headline letters change weight/width under the pointer (desktop).
 - `assets/` — `rafale.glb`, `vendor/GLTFLoader.js` (three r128), `photos/1–5.jpg`.
+- `og.jpg` (link preview, made by `node tools/og.mjs` after a build) and `apple-touch-icon.png` sit at the root,
+  so they are deployed; the `og:image` meta uses the absolute vercel.app URL, which keeps working after a .com is added.
 - `tools/check.mjs` — Playwright check (rush-scroll test, every section, overflow, project-figure fit at
   1024px, console errors, then every sky: intro, two flight stops, About/Projects/Skills).
 
@@ -93,7 +95,8 @@ python3 build.py && git add -A && git commit -m "…" && git push
   Production); the domain was once attached by hand and may not follow pushes automatically.
 - `.vercelignore` keeps `src/`, `assets/`, `tools/`, `docs/` and this file off the live site.
 - `vercel.json` rewrites `/about.html` to the page: Karthik shares that address (it was the old multipage
-  About page). Keep the rewrite; it must keep working.
+  About page). Keep the rewrite; it must keep working. The other old pages redirect to their sections
+  (`/work.html` → `/#experience`, `/projects.html` → `/#projects`).
 
 ## Content rules
 - Keep the actual content (experience, projects, education text) unless Karthik asks to change it.

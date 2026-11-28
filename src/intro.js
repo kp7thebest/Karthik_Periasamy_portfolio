@@ -100,21 +100,23 @@ function makeBurner(){
 }
 var burners=[], glowMats=[], night=false;
 function setBurn(b,t,trailK){
-  var flick=.93+.07*Math.sin(t*29)+.04*Math.sin(t*47.3), len=.34+b*1.25;
+  /* by day the plume is drawn as a solid cone, so keep it a short flame: a long one reaches past the
+     camera in the nozzle close-up and turns into two flat beams across the copy */
+  var flick=.93+.07*Math.sin(t*29)+.04*Math.sin(t*47.3), len=.34+b*(night?1.25:.38), day=night?1:.6;
   burners.forEach(function(br){
     var u=br.userData;
     u.plume.scale.set(.72+b*.55,len,.72+b*.55);
     u.plume.position.z=.06+(PLUME_LEN*len)/2;
-    u.plume.material.opacity=(.14+b*.8)*flick;
+    u.plume.material.opacity=(.14+b*.8)*flick*day;
     u.disc.scale.setScalar(.72+b*.62);
-    u.disc.material.opacity=(.42+b*.58)*flick;
+    u.disc.material.opacity=(.42+b*.58)*flick*(night?1:.85);
     u.light.intensity=(.3+b*2.6)*flick/2;
     u.light.color.setHSL(.085-b*.03,.95,.46+b*.2);
     u.trail.material.opacity=trailK*(night?.35:.75);
     var vis=Math.max(0,b-.42)*1.7;
     u.dias.forEach(function(dm,k){
       dm.position.z=.22+k*.46*(.6+b);
-      dm.material.opacity=vis*(1-k*.2)*flick;
+      dm.material.opacity=vis*(1-k*.2)*flick*day*day;
       dm.scale.set(.8+b*.5,.8+b*.5,(.8+b*.5)*2.1);
     });
   });
