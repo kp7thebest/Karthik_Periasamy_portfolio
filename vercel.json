@@ -7,9 +7,9 @@
   ],
   "redirects": [
     {
-      "source": "/:path*",
+      "source": "/(.*)",
       "has": [{ "type": "host", "value": "karthikperiasamy.vercel.app" }],
-      "destination": "https://karthikperiasamy.com/:path*",
+      "destination": "https://karthikperiasamy.com/$1",
       "permanent": true
     },
     {
