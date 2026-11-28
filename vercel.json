@@ -7,6 +7,12 @@
   ],
   "redirects": [
     {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "karthikperiasamy.vercel.app" }],
+      "destination": "https://karthikperiasamy.com/:path*",
+      "permanent": true
+    },
+    {
       "source": "/work.html",
       "destination": "/#experience",
       "permanent": false

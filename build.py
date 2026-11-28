@@ -31,11 +31,11 @@ INT=[
 ]
 ints=''.join('        <div class="irow"><svg viewBox="0 0 24 24" aria-hidden="true">%s</svg><h3>%s</h3><p>%s</p></div>\n'%x for x in INT)
 
-PH=[('1','Karthik sitting cross-legged on the helipad marking at Birla Gliding Club, Pilani','Helicopter impersonator at Birla Gliding Club, Pilani'),
-    ('2','Karthik playing drums and octapad under stage lights','Behind the kit'),
-    ('3','Portrait of Karthik outdoors','I need a haircut'),
-    ('4','Karthik with friends at the BITS Pilani campus sign','Last exam (now a paper airplane)'),
-    ('5','Karthik standing in front of a mountain lake','Considerably colder')]
+PH=[('1','Karthik Periasamy sitting cross-legged on the helipad marking at Birla Gliding Club, Pilani','Helicopter impersonator at Birla Gliding Club, Pilani'),
+    ('2','Karthik Periasamy playing drums and octapad under stage lights','Behind the kit'),
+    ('3','Portrait of Karthik Periasamy outdoors','I need a haircut'),
+    ('4','Karthik Periasamy with friends at the BITS Pilani campus sign','Last exam (now a paper airplane)'),
+    ('5','Karthik Periasamy standing in front of a mountain lake','Considerably colder')]
 def img(n):
     return 'data:image/jpeg;base64,'+base64.b64encode(open(A+'/photos/%s.jpg'%n,'rb').read()).decode()
 photos=''.join('          <figure class="shot"><img src="%s" alt="%s" loading="lazy" decoding="async" draggable="false"><figcaption>%s</figcaption></figure>\n'%(img(n),a,c) for n,a,c in PH)

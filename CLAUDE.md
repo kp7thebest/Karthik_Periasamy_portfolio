@@ -1,7 +1,7 @@
 # Karthik Periasamy — portfolio site
 
-Personal single-page portfolio for Karthik Periasamy. Live at https://www.karthikperiasamy.com (also
-https://karthikperiasamy.vercel.app; the bare karthikperiasamy.com redirects to www),
+Personal single-page portfolio for Karthik Periasamy. Live at https://karthikperiasamy.com (www and
+karthikperiasamy.vercel.app both 308 to it: www in Vercel's domain settings, vercel.app in `vercel.json`),
 deployed by Vercel from `main` of github.com/kp7thebest/Karthik_Periasamy_portfolio.
 Background and design history: `docs/HISTORY.md` (read it before proposing big redesigns).
 
@@ -33,7 +33,12 @@ Background and design history: `docs/HISTORY.md` (read it before proposing big r
   around a draggable wafer; Contact headline letters change weight/width under the pointer (desktop).
 - `assets/` — `rafale.glb`, `vendor/GLTFLoader.js` (three r128), `photos/1–5.jpg`.
 - `og.jpg` (link preview, made by `node tools/og.mjs` after a build) and `apple-touch-icon.png` sit at the root,
-  so they are deployed. Canonical, `og:url`, `og:image` and the JSON-LD url all use https://www.karthikperiasamy.com.
+  so they are deployed. So do `robots.txt`, `sitemap.xml` and `karthik-periasamy.jpg` (copy of photos/3, the
+  Person `image` in the JSON-LD).
+- **Search**: canonical, `og:url`, `og:image`, sitemap and JSON-LD (`@graph`: WebSite + ProfilePage + Person with
+  `sameAs` LinkedIn/GitHub) all use https://karthikperiasamy.com/ with no www. Keep the name first in `<title>`,
+  the `<h1>` and photo alts. All page text sits in the first ~80 KB of index.html (the base64 comes after), well
+  inside Googlebot's fetch limit; keep big inlined blobs below the content.
 - `tools/check.mjs` — Playwright check (rush-scroll test, every section, overflow, project-figure fit at
   1024px, console errors, then every sky: intro, two flight stops, About/Projects/Skills).
 
@@ -92,7 +97,7 @@ python3 build.py && git add -A && git commit -m "…" && git push
 - Check `git log -1 --format='%an <%ae>'` before pushing. If a push asks for credentials, use username
   `kp7thebest` and a kp7thebest fine-grained token (Contents: read/write on this repo).
 - Vercel project `karthik-periasamy-portfolio` (team "KP's team"). Domain karthikperiasamy.com was bought
-  through Vercel (Nov 2026), DNS on Vercel, `www` is the primary and the bare domain redirects to it. If the domain shows "No Deployment"
+  through Vercel (Nov 2026), DNS on Vercel. The bare domain is the primary; `www` redirects to it (set in Settings → Domains). If the domain shows "No Deployment"
   or an old version after a push, promote the newest Production deployment (Deployments → ⋯ → Promote to
   Production); the domain was once attached by hand and may not follow pushes automatically.
 - `.vercelignore` keeps `src/`, `assets/`, `tools/`, `docs/` and this file off the live site.
