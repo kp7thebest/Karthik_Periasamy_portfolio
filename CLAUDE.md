@@ -33,7 +33,8 @@ Background and design history: `docs/HISTORY.md` (read it before proposing big r
   around a draggable wafer; Contact headline letters change weight/width under the pointer (desktop).
 - `assets/` — `rafale.glb`, `vendor/GLTFLoader.js` (three r128), `photos/1–5.jpg`.
 - `og.jpg` (link preview, made by `node tools/og.mjs` after a build) and `apple-touch-icon.png` sit at the root,
-  so they are deployed. So do `robots.txt`, `sitemap.xml` and `karthik-periasamy.jpg` (copy of photos/3, the
+  so they are deployed. So do `favicon.svg`/`favicon.ico` (Google Search can't use a data: favicon; it needs a crawlable
+  file, SVG or a multiple of 48px), `robots.txt`, `sitemap.xml` and `karthik-periasamy.jpg` (copy of photos/3, the
   Person `image` in the JSON-LD).
 - **Search**: canonical, `og:url`, `og:image`, sitemap and JSON-LD (`@graph`: WebSite + ProfilePage + Person with
   `sameAs` LinkedIn/GitHub) all use https://karthikperiasamy.com/ with no www. Keep the name first in `<title>`,
